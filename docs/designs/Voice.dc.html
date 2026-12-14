@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice note</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:0.85}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4FB; font-family: 'Poppins', system-ui, sans-serif; color: #1E1F2E; display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+  <div style="background: linear-gradient(150deg, #6C6CF0 0%, #9C86F2 55%, #D9A0E8 100%); color: #fff; padding: 22px 20px 56px; border-radius: 0 0 36px 36px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <a href="Main.dc.html" aria-label="Close" style="width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+      <span style="font-size: 13px; font-weight: 500; background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 20px">English · Auto</span>
+    </div>
+    <h1 style="margin: 22px 0 0; font-size: 26px; font-weight: 600">Voice note</h1>
+    <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px">
+      <span style="width: 8px; height: 8px; border-radius: 50%; {{dotStyle}}"></span>
+      <span>{{statusLabel}} · 00:14</span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 84px; margin-top: 18px" aria-hidden="true">
+      <sc-for list="{{wave}}" as="w" hint-placeholder-count="34">
+        <span style="width: 4px; border-radius: 2px; background: #fff; {{w}}"></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex: 1; overflow-y: auto; margin-top: -32px; padding: 0 20px 124px; display: flex; flex-direction: column; gap: 12px">
+    <div style="background: #fff; border-radius: 22px; padding: 16px; box-shadow: 0 8px 24px rgba(60,60,120,0.08)">
+      <div style="font-size: 11px; font-weight: 600; color: #6B6E85; letter-spacing: 0.04em">WHAT YOU SAID</div>
+      <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: #2C2E42">“Remind me to call the bank tomorrow at 11. Add milk and eggs to my shopping list. And I want to start going to the gym three days a week<span style="color: #6C6CF0; font-weight: 700">|</span>”</p>
+    </div>
+
+    <div style="background: #fff; border-radius: 22px; padding: 16px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 28px; height: 28px; border-radius: 9px; background: #FFE8EE; color: #D93A62; display: flex; align-items: center; justify-content: center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+        <span style="font-size: 14px; font-weight: 600; flex: 1">Nudge made {{pickedCount}} items</span>
+        <span style="font-size: 11px; color: #6B6E85">Tap to keep or skip</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+          <button onClick="{{it.toggle}}" style="display: flex; align-items: center; gap: 12px; border: none; text-align: left; border-radius: 16px; padding: 10px 12px; {{it.rowStyle}}">
+            <span style="width: 24px; height: 24px; flex: none; border-radius: 8px; border: 2px solid; display: flex; align-items: center; justify-content: center; {{it.boxStyle}}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </span>
+            <span style="flex: 1; min-width: 0">
+              <span style="display: block; font-size: 14px; font-weight: 500; color: #1E1F2E">{{it.title}}</span>
+              <span style="display: block; font-size: 11px; color: #6B6E85; margin-top: 2px">{{it.meta}}</span>
+            </span>
+            <span style="font-size: 10px; font-weight: 600; border-radius: 6px; padding: 2px 7px; {{it.chip}}">{{it.kind}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 26px; background: #fff; border-radius: 28px 28px 0 0; box-shadow: 0 -6px 24px rgba(60,60,120,0.08); display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" style="width: 92px; font-size: 14px; font-weight: 500; color: #6B6E85">Discard</a>
+    <button onClick="{{togglePause}}" aria-label="{{pauseLabel}}" style="width: 68px; height: 68px; border-radius: 50%; border: 6px solid #FFE8EE; background: #F2557A; color: #fff; display: flex; align-items: center; justify-content: center; padding: 0">
+      <sc-if value="{{paused}}" hint-placeholder-val="{{false}}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+      </sc-if>
+      <sc-if value="{{recording}}" hint-placeholder-val="{{true}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </sc-if>
+    </button>
+    <a href="Main.dc.html" style="width: 92px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #6C6CF0, #A88BF2); color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{saveLabel}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const paused = !!s.paused;
+    const skip = s.skip || {};
+    const heights = [18, 30, 46, 28, 60, 72, 40, 54, 80, 62, 36, 50, 70, 84, 58, 42, 66, 76, 48, 30, 56, 70, 44, 26, 40, 62, 50, 34, 22, 38, 28, 18, 12, 10];
+    const wave = heights.map((h, i) => 'height: ' + (paused ? 6 : h) + 'px; opacity: ' + (i > 27 ? 0.45 : 0.95));
+    const base = [
+      { id: 'bank', title: 'Call the bank', meta: 'Tomorrow, Fri 11 Dec · 11:00 AM · remind 15 min before', kind: 'Reminder', chip: 'background: #FFE8EE; color: #C2304F' },
+      { id: 'shop', title: 'Buy milk and eggs', meta: 'Added to Shopping list', kind: 'Task', chip: 'background: #E3F1FF; color: #1F64B8' },
+      { id: 'gym', title: 'Go to the gym', meta: 'Mon, Wed, Fri · 7:00 AM · streak starts Monday', kind: 'Habit', chip: 'background: #EAE8FD; color: #4B4BD6' }
+    ];
+    const items = base.map((b) => {
+      const on = !skip[b.id];
+      return {
+        ...b,
+        rowStyle: on ? 'background: #F4F4FB; opacity: 1' : 'background: #fff; opacity: 0.55',
+        boxStyle: on ? 'background: linear-gradient(135deg,#6C6CF0,#A88BF2); border-color: transparent' : 'background: #fff; border-color: #C9CAE0',
+        toggle: () => this.setState({ skip: { ...skip, [b.id]: on } })
+      };
+    });
+    return {
+      wave, items, paused,
+      recording: !paused,
+      pickedCount: items.filter((i) => !skip[i.id]).length,
+      saveLabel: 'Save ' + items.filter((i) => !skip[i.id]).length,
+      statusLabel: paused ? 'Paused' : 'Listening',
+      dotStyle: paused ? 'background: #fff; opacity: 0.6' : 'background: #FFB3C4; box-shadow: 0 0 0 4px rgba(255,179,196,0.35)',
+      pauseLabel: paused ? 'Resume recording' : 'Pause recording',
+      togglePause: () => this.setState({ paused: !paused })
+    };
+  }
+}
+</script>
+</body>
+</html>

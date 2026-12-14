@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#4B4BD6}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4FB; font-family: 'Poppins', system-ui, sans-serif; color: #1E1F2E; display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 22px 20px 6px">
+    <div style="width: 44px; height: 44px; border-radius: 14px; background: #E6E4FB; color: #5A5AE0; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    </div>
+    <div style="flex: 1">
+      <div style="font-size: 12px; color: #6B6E85">Good evening</div>
+      <div style="font-size: 17px; font-weight: 600">Thursday, 10 Dec</div>
+    </div>
+    <button aria-label="Reminders" style="width: 44px; height: 44px; border-radius: 14px; border: none; background: #fff; color: #1E1F2E; display: flex; align-items: center; justify-content: center; position: relative">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span style="position: absolute; top: 11px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: #F2557A"></span>
+    </button>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; padding: 10px 16px 4px">
+    <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+      <button style="width: 44px; height: 64px; border-radius: 22px; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; {{d.style}}">
+        <span style="font-size: 11px">{{d.name}}</span>
+        <span style="font-size: 15px; font-weight: 600">{{d.num}}</span>
+        <span style="width: 4px; height: 4px; border-radius: 50%; {{d.dot}}"></span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin: 12px 20px 0; border-radius: 24px; padding: 18px 20px; background: linear-gradient(135deg, #6C6CF0 0%, #9C86F2 60%, #D9A0E8 100%); color: #fff; display: flex; align-items: center; gap: 16px">
+    <svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="{{pctLabel}}">
+      <circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="8"/>
+      <circle cx="36" cy="36" r="28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="{{dashArr}}" transform="rotate(-90 36 36)"/>
+      <text x="36" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Poppins, sans-serif">{{pct}}%</text>
+    </svg>
+    <div style="flex: 1">
+      <div style="font-size: 13px; opacity: 0.9">Today's progress</div>
+      <div style="font-size: 20px; font-weight: 600; margin-top: 2px">{{doneCount}} of {{total}} done</div>
+      <div style="display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; background: rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 10px; font-size: 12px; font-weight: 500">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6.5-4-9.5-.6 2.4-2 3.5-3 4C11 7 10 4.5 10 2 7 4.5 5 8.5 5 15c0 4.3 3 7 7 7z"/></svg>
+        12-day streak
+      </div>
+    </div>
+  </div>
+
+  <a href="Assistant.dc.html" style="margin: 12px 20px 0; border-radius: 18px; background: #fff; padding: 12px 14px; display: flex; gap: 12px; align-items: center">
+    <span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: #FFE8EE; color: #D93A62; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+    </span>
+    <span style="flex: 1; font-size: 12px; line-height: 1.45; color: #4A4D63"><b style="color: #1E1F2E; font-weight: 600">Nudge:</b> You often skip reading on Thursdays. Move it to 8:30 PM, before you get tired?</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8CA3" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 8px">
+    <h1 style="margin: 0; font-size: 20px; font-weight: 600">Today's checklist</h1>
+    <span style="font-size: 12px; color: #6B6E85">{{left}} left</span>
+  </div>
+
+  <div style="flex: 1; overflow-y: auto; padding: 0 20px 110px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{tasks}}" as="t" hint-placeholder-count="6">
+      <div style="background: #fff; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+        <button onClick="{{t.toggle}}" aria-label="Mark done" style="width: 28px; height: 28px; flex: none; border-radius: 9px; border: 2px solid; display: flex; align-items: center; justify-content: center; padding: 0; {{t.boxStyle}}">
+          <sc-if value="{{t.done}}" hint-placeholder-val="{{false}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </sc-if>
+        </button>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 14px; font-weight: 500; {{t.titleStyle}}">{{t.title}}</div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 11px; color: #6B6E85">
+            <span>{{t.time}}</span>
+            <span style="border-radius: 6px; padding: 1px 7px; font-weight: 500; {{t.chip}}">{{t.tag}}</span>
+          </div>
+        </div>
+        <sc-if value="{{t.voice}}" hint-placeholder-val="{{false}}">
+          <span title="Has a voice note" style="color: #6C6CF0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-label="Has a voice note"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+          </span>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <a href="AddTask.dc.html" aria-label="Add task" style="position: absolute; right: 22px; bottom: 104px; width: 56px; height: 56px; border-radius: 50%; background: #F2557A; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(242,85,122,0.4)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </a>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #fff; border-radius: 28px 28px 0 0; box-shadow: 0 -6px 24px rgba(60,60,120,0.08); display: flex; align-items: center; justify-content: space-around; padding: 0 8px 10px">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: #5A5AE0; min-width: 56px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+    <a href="Stats.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B6E85; min-width: 56px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Stats</a>
+    <a href="Voice.dc.html" aria-label="Voice note" style="width: 60px; height: 60px; margin-top: -30px; border-radius: 50%; background: linear-gradient(135deg, #6C6CF0, #A88BF2); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(108,108,240,0.4); border: 5px solid #F4F4FB">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></a>
+    <a href="Habits.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B6E85; min-width: 56px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6.5-4-9.5-.6 2.4-2 3.5-3 4C11 7 10 4.5 10 2 7 4.5 5 8.5 5 15c0 4.3 3 7 7 7z"/></svg>Habits</a>
+    <a href="Assistant.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B6E85; min-width: 56px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Nudge</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = [
+      { id: 'walk', title: 'Morning walk, 30 min', time: '6:30 AM', tag: 'Habit', voice: false },
+      { id: 'water', title: 'Drink 3 litres of water', time: 'All day', tag: 'Habit', voice: false },
+      { id: 'watch', title: 'Review stock watchlist', time: '8:45 AM', tag: 'Work', voice: true },
+      { id: 'standup', title: 'Team stand-up call', time: '10:00 AM', tag: 'Work', voice: false },
+      { id: 'bill', title: 'Pay electricity bill', time: '6:00 PM', tag: 'Reminder', voice: true },
+      { id: 'read', title: 'Read 20 pages', time: '9:30 PM', tag: 'Habit', voice: false },
+      { id: 'plan', title: 'Plan tomorrow', time: '10:30 PM', tag: 'Habit', voice: false }
+    ];
+    const chips = {
+      Habit: 'background: #EAE8FD; color: #4B4BD6',
+      Work: 'background: #E3F1FF; color: #1F64B8',
+      Reminder: 'background: #FFE8EE; color: #C2304F'
+    };
+    const done = (this.state && this.state.done) || { walk: true, water: true, watch: true, standup: true };
+    const tasks = base.map((t) => {
+      const d = !!done[t.id];
+      return {
+        ...t,
+        done: d,
+        chip: chips[t.tag],
+        boxStyle: d ? 'background: linear-gradient(135deg,#6C6CF0,#A88BF2); border-color: transparent' : 'background: #fff; border-color: #C9CAE0',
+        titleStyle: d ? 'text-decoration: line-through; color: #8A8CA3' : 'color: #1E1F2E',
+        toggle: () => this.setState({ done: { ...done, [t.id]: !d } })
+      };
+    });
+    const doneCount = tasks.filter((t) => t.done).length;
+    const total = tasks.length;
+    const pct = Math.round((doneCount / total) * 100);
+    const circ = 2 * Math.PI * 28;
+    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const days = names.map((n, i) => {
+      const num = 7 + i;
+      const today = num === 10;
+      const past = num < 10;
+      return {
+        name: n,
+        num: num,
+        style: today ? 'background: linear-gradient(160deg,#6C6CF0,#A88BF2); color: #fff; box-shadow: 0 8px 18px rgba(108,108,240,0.35)' : 'background: #fff; color: #4A4D63',
+        dot: today ? 'background: #fff' : (past ? 'background: #2FB37A' : 'background: transparent')
+      };
+    });
+    return {
+      tasks, doneCount, total, pct, days,
+      left: total - doneCount,
+      pctLabel: pct + ' percent done today',
+      dashArr: (circ * pct / 100).toFixed(1) + ' ' + circ.toFixed(1)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#4B4BD6}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4FB; font-family: 'Poppins', system-ui, sans-serif; color: #1E1F2E; display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 24px 20px 8px">
+    <div>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 600">Your stats</h1>
+      <div style="font-size: 12px; color: #6B6E85; margin-top: 2px">{{rangeLabel}}</div>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button aria-label="Previous" style="width: 40px; height: 40px; border-radius: 12px; border: none; background: #fff; color: #1E1F2E; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button aria-label="Next" style="width: 40px; height: 40px; border-radius: 12px; border: none; background: #fff; color: #1E1F2E; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+
+  <div style="margin: 8px 20px 0; background: #E9E8F7; border-radius: 16px; padding: 4px; display: flex; gap: 4px">
+    <button onClick="{{pickWeek}}" style="flex: 1; height: 40px; border: none; border-radius: 12px; font-size: 14px; font-weight: 500; {{weekStyle}}">Week</button>
+    <button onClick="{{pickMonth}}" style="flex: 1; height: 40px; border: none; border-radius: 12px; font-size: 14px; font-weight: 500; {{monthStyle}}">Month</button>
+  </div>
+
+  <div style="flex: 1; overflow-y: auto; padding: 14px 20px 104px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{kpis}}" as="k" hint-placeholder-count="3">
+        <div style="background: #fff; border-radius: 18px; padding: 12px">
+          <div style="font-size: 11px; color: #6B6E85">{{k.label}}</div>
+          <div style="font-size: 22px; font-weight: 700; margin-top: 2px">{{k.value}}</div>
+          <div style="font-size: 11px; font-weight: 500; {{k.noteStyle}}">{{k.note}}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background: #fff; border-radius: 22px; padding: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Tasks completed</h2>
+        <span style="font-size: 11px; color: #6B6E85">% of planned</span>
+      </div>
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 164px; margin-top: 14px; gap: 8px">
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="7">
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%">
+            <span style="font-size: 10px; font-weight: 600; color: #4A4D63">{{b.valueLabel}}</span>
+            <div style="width: 100%; max-width: 30px; border-radius: 10px; {{b.style}}"></div>
+            <span style="font-size: 11px; {{b.labelStyle}}">{{b.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top: 14px; background: #F4F4FB; border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A62" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+        <span style="font-size: 12px; line-height: 1.45; color: #4A4D63">{{insight}}</span>
+      </div>
+    </div>
+
+    <div style="background: #fff; border-radius: 22px; padding: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">December habit map</h2>
+        <span style="font-size: 11px; color: #6B6E85">8 of 10 days good</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 12px">
+        <sc-for list="{{weekNames}}" as="w" hint-placeholder-count="7">
+          <div style="font-size: 10px; color: #6B6E85; text-align: center">{{w}}</div>
+        </sc-for>
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+          <div style="height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; {{c.style}}">{{c.num}}</div>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 12px; font-size: 10px; color: #6B6E85">
+        Less
+        <span style="width: 12px; height: 12px; border-radius: 4px; background: #ECEBF8"></span>
+        <span style="width: 12px; height: 12px; border-radius: 4px; background: #D4D1FA"></span>
+        <span style="width: 12px; height: 12px; border-radius: 4px; background: #A9A3F5"></span>
+        <span style="width: 12px; height: 12px; border-radius: 4px; background: #5A5AE0"></span>
+        More
+      </div>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: #fff; border-radius: 28px 28px 0 0; box-shadow: 0 -6px 24px rgba(60,60,120,0.08); display: flex; align-items: center; justify-content: space-around; padding: 0 8px 10px">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B6E85; min-width: 56px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+    <a href="Stats.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: #5A5AE0; min-width: 56px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Stats</a>
+    <a href="Voice.dc.html" aria-label="Voice note" style="width: 60px; height: 60px; margin-top: -30px; border-radius: 50%; background: linear-gradient(135deg, #6C6CF0, #A88BF2); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(108,108,240,0.4); border: 5px solid #F4F4FB">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></a>
+    <a href="Habits.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B6E85; min-width: 56px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6.5-4-9.5-.6 2.4-2 3.5-3 4C11 7 10 4.5 10 2 7 4.5 5 8.5 5 15c0 4.3 3 7 7 7z"/></svg>Habits</a>
+    <a href="Assistant.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6B6E85; min-width: 56px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Nudge</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = (this.state && this.state.mode) || 'week';
+    const on = 'background: #fff; color: #4B4BD6; box-shadow: 0 4px 12px rgba(60,60,120,0.10)';
+    const off = 'background: transparent; color: #6B6E85';
+    const up = 'color: #1F8A5B';
+    const flat = 'color: #6B6E85';
+    const week = {
+      range: 'This week · 7 – 13 Dec',
+      kpis: [
+        { label: 'Done', value: '79%', note: '+6% vs last week', noteStyle: up },
+        { label: 'Tasks', value: '24/31', note: '7 still open', noteStyle: flat },
+        { label: 'Streak', value: '12', note: 'days in a row', noteStyle: flat }
+      ],
+      bars: [['Mon', 86], ['Tue', 100], ['Wed', 71], ['Thu', 57], ['Fri', null], ['Sat', null], ['Sun', null]],
+      current: 'Thu',
+      insight: 'Tuesday was your best day. Reading is the habit you miss most this week.'
+    };
+    const month = {
+      range: 'Last 6 months · Jul – Dec',
+      kpis: [
+        { label: 'Done', value: '81%', note: '-3% vs Nov', noteStyle: flat },
+        { label: 'Tasks', value: '212', note: 'done this month', noteStyle: flat },
+        { label: 'Best', value: '21', note: 'day streak', noteStyle: up }
+      ],
+      bars: [['Jul', 64], ['Aug', 70], ['Sep', 76], ['Oct', 73], ['Nov', 84], ['Dec', 81]],
+      current: 'Dec',
+      insight: 'November was your best month so far. You finish more on days you plan the night before.'
+    };
+    const d = mode === 'week' ? week : month;
+    const bars = d.bars.map(([label, v]) => {
+      const cur = label === d.current;
+      const h = v == null ? 10 : Math.max(10, Math.round(v * 1.1));
+      return {
+        label,
+        valueLabel: v == null ? '–' : v + '%',
+        style: 'height: ' + h + 'px; ' + (v == null ? 'background: #F0EFF9' : (cur ? 'background: linear-gradient(180deg,#A88BF2,#6C6CF0)' : 'background: #D9D6FB')),
+        labelStyle: cur ? 'color: #4B4BD6; font-weight: 600' : 'color: #6B6E85'
+      };
+    });
+    const levels = [3, 2, 3, 3, 1, 2, 3, 3, 2, 2];
+    const shade = ['background: #ECEBF8; color: #8A8CA3', 'background: #D4D1FA; color: #3B3D52', 'background: #A9A3F5; color: #1E1F2E', 'background: #5A5AE0; color: #fff'];
+    const cells = [{ num: '', style: 'background: transparent' }];
+    for (let n = 1; n <= 31; n++) {
+      const lv = n <= levels.length ? levels[n - 1] : 0;
+      let st = n <= levels.length ? shade[lv] : 'background: #F6F6FC; color: #6B6E85';
+      if (n === 10) st += '; outline: 2px solid #F2557A; outline-offset: 1px';
+      cells.push({ num: n, style: st });
+    }
+    while (cells.length < 35) cells.push({ num: '', style: 'background: transparent' });
+    return {
+      rangeLabel: d.range, kpis: d.kpis, bars, insight: d.insight, cells,
+      weekNames: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+      weekStyle: mode === 'week' ? on : off,
+      monthStyle: mode === 'month' ? on : off,
+      pickWeek: () => this.setState({ mode: 'week' }),
+      pickMonth: () => this.setState({ mode: 'month' })
+    };
+  }
+}
+</script>
+</body>
+</html>

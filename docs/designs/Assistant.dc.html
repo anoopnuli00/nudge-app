@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI assistant</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#4B4BD6}
+button{font-family:inherit;cursor:pointer}
+input::placeholder{color:#6B6E85}
+.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4FB; font-family: 'Poppins', system-ui, sans-serif; color: #1E1F2E; display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 22px 20px 12px; background: #fff; border-radius: 0 0 28px 28px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 40px; height: 40px; border-radius: 12px; background: #F4F4FB; display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #6C6CF0, #D9A0E8); color: #fff; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+    </div>
+    <div style="flex: 1">
+      <h1 style="margin: 0; font-size: 18px; font-weight: 600">Nudge</h1>
+      <div style="font-size: 11px; color: #1F8A5B; display: flex; align-items: center; gap: 5px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2FB37A"></span>Learns how you work</div>
+    </div>
+  </div>
+
+  <div style="flex: 1; overflow-y: auto; padding: 14px 16px 150px; display: flex; flex-direction: column; gap: 12px">
+
+    <div style="background: #fff; border-radius: 18px; padding: 12px 14px">
+      <div style="font-size: 11px; font-weight: 600; color: #6B6E85; letter-spacing: 0.04em">WHAT NUDGE KNOWS ABOUT YOU</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+        <span style="font-size: 11px; background: #EAE8FD; color: #4B4BD6; border-radius: 8px; padding: 4px 8px">Most active 7–10 AM</span>
+        <span style="font-size: 11px; background: #FFE8EE; color: #C2304F; border-radius: 8px; padding: 4px 8px">Skips tasks after 10 PM</span>
+        <span style="font-size: 11px; background: #E2F5EC; color: #1A7A50; border-radius: 8px; padding: 4px 8px">Walks every morning</span>
+        <span style="font-size: 11px; background: #E3F1FF; color: #1F64B8; border-radius: 8px; padding: 4px 8px">Bills due 5th &amp; 20th</span>
+      </div>
+    </div>
+
+    <div style="align-self: flex-end; max-width: 78%; background: linear-gradient(135deg, #6C6CF0, #A88BF2); color: #fff; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 13px; line-height: 1.5">I keep missing my reading habit. What should I do?</div>
+
+    <div style="align-self: flex-start; max-width: 86%; background: #fff; border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-size: 13px; line-height: 1.55; color: #2C2E42">
+      You missed reading on 3 of the last 7 days. Each time it was set after 10 PM, when you are usually tired.
+      <br><br>Try <b style="font-weight: 600">8:30 PM</b>, right after dinner, and start with 10 pages instead of 20.
+      <sc-if value="{{notMoved}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; gap: 8px; margin-top: 10px">
+          <button onClick="{{moveIt}}" style="flex: 1; height: 38px; border: none; border-radius: 12px; background: linear-gradient(135deg, #6C6CF0, #A88BF2); color: #fff; font-size: 12px; font-weight: 600">Move to 8:30 PM</button>
+          <button style="flex: 1; height: 38px; border: 1.5px solid #D9D6FB; border-radius: 12px; background: #fff; color: #4B4BD6; font-size: 12px; font-weight: 500">Keep as is</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{moved}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; background: #E2F5EC; color: #1A7A50; border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 500">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          Done. Reading is now 8:30 PM, 10 pages.
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="align-self: flex-end; max-width: 78%; background: linear-gradient(135deg, #6C6CF0, #A88BF2); color: #fff; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 13px; line-height: 1.5">Also plan my Saturday. Keep it light.</div>
+
+    <div style="align-self: flex-start; width: 86%; background: #fff; border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-size: 13px; color: #2C2E42">
+      <div style="line-height: 1.5">Here is a light Saturday, 12 Dec. Only 4 things:</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px">
+        <div style="display: flex; gap: 10px; align-items: center"><span style="width: 62px; font-size: 11px; font-weight: 600; color: #4B4BD6">7:00 AM</span><span>Morning walk</span></div>
+        <div style="display: flex; gap: 10px; align-items: center"><span style="width: 62px; font-size: 11px; font-weight: 600; color: #4B4BD6">10:30 AM</span><span>Weekly groceries</span></div>
+        <div style="display: flex; gap: 10px; align-items: center"><span style="width: 62px; font-size: 11px; font-weight: 600; color: #4B4BD6">5:00 PM</span><span>Call family</span></div>
+        <div style="display: flex; gap: 10px; align-items: center"><span style="width: 62px; font-size: 11px; font-weight: 600; color: #4B4BD6">8:30 PM</span><span>Read 10 pages</span></div>
+      </div>
+      <button style="width: 100%; height: 38px; margin-top: 12px; border: none; border-radius: 12px; background: #F4F4FB; color: #4B4BD6; font-size: 12px; font-weight: 600">Add all to Saturday</button>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 28px 28px 0 0; box-shadow: 0 -6px 24px rgba(60,60,120,0.08); padding: 12px 16px 24px">
+    <div class="chips" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px">
+      <button style="flex: none; height: 32px; padding: 0 12px; border: 1.5px solid #D9D6FB; border-radius: 16px; background: #fff; color: #4B4BD6; font-size: 12px">Plan my week</button>
+      <button style="flex: none; height: 32px; padding: 0 12px; border: 1.5px solid #D9D6FB; border-radius: 16px; background: #fff; color: #4B4BD6; font-size: 12px">Why did my streak break?</button>
+      <button style="flex: none; height: 32px; padding: 0 12px; border: 1.5px solid #D9D6FB; border-radius: 16px; background: #fff; color: #4B4BD6; font-size: 12px">Clear overdue</button>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message Nudge</label>
+      <input id="ask" placeholder="Ask Nudge anything…" style="flex: 1; height: 48px; border: none; border-radius: 16px; background: #F4F4FB; padding: 0 16px; font-family: inherit; font-size: 14px; color: #1E1F2E; outline: none">
+      <a href="Voice.dc.html" aria-label="Speak to Nudge" style="width: 48px; height: 48px; border-radius: 16px; background: #F2557A; color: #fff; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const moved = !!(this.state && this.state.moved);
+    return {
+      moved,
+      notMoved: !moved,
+      moveIt: () => this.setState({ moved: true })
+    };
+  }
+}
+</script>
+</body>
+</html>
